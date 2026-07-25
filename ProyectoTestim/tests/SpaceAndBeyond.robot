@@ -11,18 +11,21 @@ TC001 – Validar la carga de la página principal
     Wait Until Element Is Visible    xpath=//button[contains(text(), "Log in")]    10s
     Page Should Contain Element      xpath=//button[contains(text(), "Log in")]
     Capture Page Screenshot          ${EVIDENCIA_DIR}
+# Captura de evidencia adicional.
 
 TC002 – Validar los elementos del formulario de búsqueda
 
     Element Should Be Visible        xpath=(//input[contains(@class, "input")])[1]
     Element Should Be Visible        xpath=(//input[contains(@class, "input")])[2]
     Capture Page Screenshot          ${EVIDENCIA_DIR}
+# Captura de evidencia adicional.
 
 TC003 – Iniciar sesión con credenciales
 
     Iniciar sesion                   ${USERNAME}    ${PASSWORD}
     # CORRECCIÓN: Agrupacionde ambos XPaths usando operador nativo '|'
     Wait Until Element Is Visible    xpath=//span[contains(text(), "Hello")] | //button[contains(text(), "Hello")]    15s
+  # Captura de evidencia adicional.
     Capture Page Screenshot          ${EVIDENCIA_DIR}
  # Se agregó documentación para la prueba de login.
 
@@ -44,6 +47,7 @@ TC005 – Cerrar el formulario de inicio de sesión
     Click Button                     xpath=//button[contains(text(), "Cancel")]
     Sleep                            1 second
     Capture Page Screenshot          ${EVIDENCIA_DIR}
+# Captura de evidencia adicional.
 
 TC006 – Seleccionar una fecha de salida
  
