@@ -34,6 +34,7 @@ TC004 – Validar el saludo después del inicio de sesión
     ${texto_saludo}=                 Get Text    xpath=//*[contains(text(), "Hello")]
     Should Contain                   ${texto_saludo}    ${USERNAME}
     Capture Page Screenshot          ${EVIDENCIA_DIR}
+# Validación adicional del registro.
 
 TC005 – Cerrar el formulario de inicio de sesión
   
