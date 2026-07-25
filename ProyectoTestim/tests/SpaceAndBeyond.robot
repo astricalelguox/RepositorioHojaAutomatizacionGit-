@@ -76,7 +76,8 @@ TC011 – Buscar viajes con datos válidos
     Seleccionar fecha de regreso     ${RETURNING_DATE}
     Click Element                    xpath=//button[contains(text(), "Select")] | //span[contains(text(), "Select")]/..
     Capture Page Screenshot          ${EVIDENCIA_DIR}
-# Validación adicional de búsqueda de vuelos.
+# Mejora de la búsqueda de vuelos.
+
 TC012 – Validar los resultados de búsqueda
    
     Seleccionar fecha de salida      ${DEPARTING_DATE}
