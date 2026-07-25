@@ -1,0 +1,91 @@
+Preguntas de análisis
+Automatización de pruebas web – Space & Beyond
+1. ¿Cuál fue el escenario más difícil de automatizar y por qué?
+
+El escenario más difícil de automatizar fue TC015 – Completar el flujo principal de reservación, debido a que involucra varias acciones consecutivas que dependen del correcto funcionamiento de escenarios anteriores, como inicio de sesión, selección de fechas, cantidad de pasajeros, búsqueda de viajes, selección de destino y confirmación de reserva.
+
+2. ¿Qué ventajas ofrece utilizar keywords reutilizables?
+
+Las keywords reutilizables permiten organizar mejor el código de automatización y evitar repetir instrucciones en diferentes casos de prueba. La cual podemos cotar con estas ventajas.
+
+Facilitan el mantenimiento del proyecto.
+Permiten reutilizar acciones comunes como abrir la aplicación, iniciar sesión o buscar viajes.
+Mejoran la legibilidad de los casos de prueba.
+Reducen la cantidad de código repetido.
+Permiten modificar una acción en un solo lugar y aplicar el cambio en todos los escenarios.
+3. ¿Qué diferencia existe entre utilizar Sleep y una espera explícita?
+
+Sleep detiene la ejecución durante un tiempo fijo sin importar si el elemento ya está disponible o no.
+
+Ejemplo:
+
+Sleep    10s
+
+Una espera explícita como:
+
+Wait Until Element Is Visible
+
+permite que Robot Framework continúe inmediatamente cuando el elemento está disponible, haciendo las pruebas más rápidas y confiables.
+
+4. ¿Qué localizadores fueron más estables durante la automatización?
+
+Los localizadores más estables fueron aquellos basados en:
+
+ID de elementos.
+Nombre de atributos.
+Texto visible.
+XPath relativos.
+
+Por ejemplo:
+
+xpath=//input[@type="password"]
+
+fue más estable que utilizar XPath absolutos demasiado largos.
+
+5. ¿Qué validaciones se utilizaron para comprobar que las acciones fueron exitosas?
+
+Se utilizaron diferentes validaciones de Robot Framework, entre ellas:
+
+Page Should Contain para verificar mensajes visibles.
+Element Should Be Visible para confirmar que los controles estaban disponibles.
+Wait Until Element Is Visible antes de interactuar con elementos.
+Validación del saludo después del inicio de sesión.
+Capturas de pantalla como evidencia del resultado de cada escenario.
+
+6. ¿Qué sucedió al intentar ingresar un rango de fechas incorrecto?
+
+Al ingresar un rango de fechas incorrecto, la aplicación evita procesar una búsqueda inválida o muestra una validación indicando que las fechas no cumplen las condiciones necesarias.
+Este comportamiento fue registrado mediante las validaciones y evidencias generadas durante la ejecución de la prueba.
+
+7. ¿Cómo podría aplicarse un enfoque basado en datos para probar diferentes usuarios, fechas y cantidades de pasajeros?
+
+Se podría aplicar utilizando un archivo externo con diferentes datos de prueba, por ejemplo:
+
+Excel.
+CSV.
+JSON.
+
+El archivo podría contener:
+
+Usuario	Contraseña	Fecha salida	Fecha regreso	Adultos	Niños
+usuario1	clave1	15/08/2026	20/08/2026	2	1
+usuario2	clave2	10/09/2026	15/09/2026	3	0
+
+Robot Framework podría leer estos datos y ejecutar el mismo caso de prueba varias veces con diferentes valores, aumentando la cobertura de pruebas.
+
+8. ¿Qué cambios realizaría para que las pruebas puedan ejecutarse en diferentes navegadores?
+
+Para permitir la ejecución en diferentes navegadores se deben parametrizar las variables del navegador.
+Por ejemplo, en la hoja de variables.robot:
+
+${BROWSER}    chrome
+
+Luego se puede cambiar por:
+
+${BROWSER}    firefox
+
+o:
+
+${BROWSER}    edge
+
+También sería necesario tener instalados los controladores correspondientes y configurar la ejecución mediante variables de entorno o herramientas como Selenium Manager.
