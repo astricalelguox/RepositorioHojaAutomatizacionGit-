@@ -24,7 +24,9 @@ TC003 – Iniciar sesión con credenciales
     # CORRECCIÓN: Agrupacionde ambos XPaths usando operador nativo '|'
     Wait Until Element Is Visible    xpath=//span[contains(text(), "Hello")] | //button[contains(text(), "Hello")]    15s
     Capture Page Screenshot          ${EVIDENCIA_DIR}
-    # se sgrego documentacion para la prueba de inicio de sesion
+ # Se agregó documentación para la prueba de login.
+
+
 TC004 – Validar el saludo después del inicio de sesión
  
     Iniciar sesion                   ${USERNAME}    ${PASSWORD}
