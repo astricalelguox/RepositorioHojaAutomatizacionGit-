@@ -94,6 +94,7 @@ TC013 – Seleccionar un destino
     Wait Until Element Is Visible    xpath=//button[contains(text(), "Book")] | //span[contains(text(), "Book")]/..    10s
     Click Element                    xpath=(//button[contains(text(), "Book")])[1] | (//span[contains(text(), "Book")]/..)[1]
     Capture Page Screenshot          ${EVIDENCIA_DIR}
+# Mejora del proceso de reserva.
 
 TC014 – Validar la información del viaje seleccionado
 
